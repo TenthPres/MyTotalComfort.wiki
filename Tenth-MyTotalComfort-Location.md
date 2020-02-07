@@ -69,7 +69,7 @@ Location constructor.
 
 
 #### Arguments
-* $tccObject **[Tenth\MyTotalComfort](Tenth-MyTotalComfort.md)** - &lt;p&gt;Provide the user context through which this information is gleaned.&lt;/p&gt;
+* $tccObject **[Tenth\MyTotalComfort](Tenth-MyTotalComfort)** - &lt;p&gt;Provide the user context through which this information is gleaned.&lt;/p&gt;
 * $id **integer** - &lt;p&gt;The location ID number&lt;/p&gt;
 * $data **array** - &lt;p&gt;Data to be inserted into the Location at construction.&lt;/p&gt;
 

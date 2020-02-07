@@ -200,7 +200,7 @@ Gets all of the zones in a single location.
 
 
 #### Arguments
-* $location **integer|[integer](Tenth-MyTotalComfort-Location.md)** - &lt;p&gt;A Location object or the id of a location.&lt;/p&gt;
+* $location **integer|[integer](Tenth-MyTotalComfort-Location)** - &lt;p&gt;A Location object or the id of a location.&lt;/p&gt;
 * $reload **boolean** - &lt;p&gt;When true, the list is loaded fresh from the server.&lt;/p&gt;
 
 

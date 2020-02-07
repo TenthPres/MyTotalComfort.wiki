@@ -2,8 +2,8 @@ API Index
 =========
 
 * Tenth
-    * [MyTotalComfort](Tenth-MyTotalComfort.md)
-        * [Location](Tenth-MyTotalComfort-Location.md)
-        * [Exception](Tenth-MyTotalComfort-Exception.md)
-        * [Zone](Tenth-MyTotalComfort-Zone.md)
+    * [MyTotalComfort](Tenth-MyTotalComfort)
+        * [Location](Tenth-MyTotalComfort-Location)
+        * [Exception](Tenth-MyTotalComfort-Exception)
+        * [Zone](Tenth-MyTotalComfort-Zone)
 

@@ -694,7 +694,7 @@ Methods
 
 
 #### Arguments
-* $tccObject **[Tenth\MyTotalComfort](Tenth-MyTotalComfort.md)**
+* $tccObject **[Tenth\MyTotalComfort](Tenth-MyTotalComfort)**
 * $id **mixed**
 * $data **mixed**
 
