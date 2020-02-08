@@ -101,7 +101,7 @@ Methods
 
 ### __construct
 
-    mixed Tenth\MyTotalComfort::__construct(string $email, string $password, \GuzzleHttp\Cookie\CookieJarInterface $cookieJar, array|object $cache)
+    void Tenth\MyTotalComfort::__construct(string $email, string $password, \GuzzleHttp\Cookie\CookieJarInterface $cookieJar)
 
 MyTotalComfort constructor.  Pass login arguments.
 
@@ -111,17 +111,16 @@ MyTotalComfort constructor.  Pass login arguments.
 
 
 #### Arguments
-* $email **string** - &lt;p&gt;Login email address.&lt;/p&gt;
-* $password **string** - &lt;p&gt;Login password.&lt;/p&gt;
-* $cookieJar **GuzzleHttp\Cookie\CookieJarInterface** - &lt;p&gt;Optional. Cookie jar to be used if desired.  Useful
-for allowing TCC logins to persist between script runs.  If not provided, one will be created.&lt;/p&gt;
-* $cache **array|object** - &lt;p&gt;Entity used for caching system state and configuration info.  Can help reduce server calls.&lt;/p&gt;
+* $email **string** - Login email address.
+* $password **string** - Login password.
+* $cookieJar **GuzzleHttp\Cookie\CookieJarInterface** - Optional. Cookie jar to be used if desired.  Useful
+for allowing TCC logins to persist between script runs.  If not provided, one will be created.
 
 
 
 ### request
 
-    mixed|\Psr\Http\Message\ResponseInterface Tenth\MyTotalComfort::request(string $method, string $uri, array $options)
+    \Psr\Http\Message\ResponseInterface Tenth\MyTotalComfort::request(string $method, string $uri, array<mixed,mixed> $options)
 
 Wrapper for the Guzzle request method.  Detects when the client is not logged in, and executes the login.
 
@@ -131,11 +130,12 @@ Wrapper for the Guzzle request method.  Detects when the client is not logged in
 
 
 #### Arguments
-* $method **string** - &lt;p&gt;&#039;POST&#039;, &#039;GET&#039;, etc.&lt;/p&gt;
-* $uri **string** - &lt;p&gt;The URI to which the request is to be sent.&lt;/p&gt;
-* $options **array** - &lt;p&gt;Guzzle Client options.&lt;/p&gt;
+* $method **string** - &#039;POST&#039;, &#039;GET&#039;, etc.
+* $uri **string** - The URI to which the request is to be sent.
+* $options **array&lt;mixed,mixed&gt;** - Guzzle Client options.
 
-
+#### Returns
+* **\Psr\Http\Message\ResponseInterface** - 
 
 ### getLocations
 
@@ -149,10 +149,11 @@ Gets the list of locations available in the current context.
 
 
 #### Arguments
-* $reload **boolean** - &lt;p&gt;When true, sends a request (or multiple requests) to the server.  Otherwise, simply
-returns the list stored in the cache.&lt;/p&gt;
+* $reload **boolean** - When true, sends a request (or multiple requests) to the server.  Otherwise, simply
+returns the list stored in the cache.
 
-
+#### Returns
+* **array&lt;mixed,\Tenth\MyTotalComfort\Location&gt;** - 
 
 ### getLocation
 
@@ -166,14 +167,15 @@ Gets a particular location within the user context.
 
 
 #### Arguments
-* $id **integer|null** - &lt;p&gt;The ID number of the location desired, or null for the default location.&lt;/p&gt;
-* $dataFromCaller **array&lt;mixed,mixed&gt;** - &lt;p&gt;Data to be included in the Location gleaned from the caller.&lt;/p&gt;
+* $id **integer|null** - The ID number of the location desired, or null for the default location.
+* $dataFromCaller **array&lt;mixed,mixed&gt;** - Data to be included in the Location gleaned from the caller.
 
-
+#### Returns
+* **\Tenth\MyTotalComfort\Location** - 
 
 ### getZone
 
-    \Tenth\MyTotalComfort\Zone Tenth\MyTotalComfort::getZone(integer|null $id, array<mixed,mixed> $dataFromCaller)
+    \Tenth\MyTotalComfort\Zone Tenth\MyTotalComfort::getZone(integer $id, array<mixed,mixed> $dataFromCaller)
 
 Gets a particular zone within the user context.
 
@@ -183,10 +185,11 @@ Gets a particular zone within the user context.
 
 
 #### Arguments
-* $id **integer|null** - &lt;p&gt;The ID number of the zone desired.  Required.&lt;/p&gt;
-* $dataFromCaller **array&lt;mixed,mixed&gt;** - &lt;p&gt;Data to be included in the Zone gleaned from the caller.&lt;/p&gt;
+* $id **integer** - The ID number of the zone desired.  Required.
+* $dataFromCaller **array&lt;mixed,mixed&gt;** - Data to be included in the Zone gleaned from the caller.
 
-
+#### Returns
+* **\Tenth\MyTotalComfort\Zone** - 
 
 ### getZonesByLocation
 
@@ -200,10 +203,11 @@ Gets all of the zones in a single location.
 
 
 #### Arguments
-* $location **integer|[integer](Tenth-MyTotalComfort-Location)** - &lt;p&gt;A Location object or the id of a location.&lt;/p&gt;
-* $reload **boolean** - &lt;p&gt;When true, the list is loaded fresh from the server.&lt;/p&gt;
+* $location **integer|[integer](Tenth-MyTotalComfort-Location)** - A Location object or the id of a location.
+* $reload **boolean** - When true, the list is loaded fresh from the server.
 
-
+#### Returns
+* **array&lt;mixed,\Tenth\MyTotalComfort\Zone&gt;** - 
 
 ### login
 
@@ -217,6 +221,8 @@ The login function.  Wraps the web client's request to https://www.mytotalconnec
 
 
 
+#### Returns
+* **boolean** - Whether login was accepted.  Read the error with the $loginError property.
 
 ### loadZonesInLocation
 
@@ -231,8 +237,8 @@ The login function.  Wraps the web client's request to https://www.mytotalconnec
 
 #### Arguments
 * $locationId **integer**
-
-
+#### Returns
+* **array&lt;mixed,\Tenth\MyTotalComfort\Zone&gt;** - 
 
 ### addZonesFromHtml
 
@@ -246,8 +252,6 @@ The login function.  Wraps the web client's request to https://www.mytotalconnec
 
 
 #### Arguments
-* $html **string**
-* $pageNumber **integer**
-* $locationId **integer**
-
-
+* $html **string*** $pageNumber **integer*** $locationId **integer**
+#### Returns
+* **array&lt;mixed,\Tenth\MyTotalComfort\Zone&gt;** - 

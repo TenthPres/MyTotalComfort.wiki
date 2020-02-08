@@ -1,7 +1,7 @@
 Tenth\MyTotalComfort\Zone
 ===============
 
-
+Class Zone Represents a single Zone, which generally means a single thermostat.
 
 
 
@@ -29,7 +29,7 @@ Properties
 
 ### $_dirty
 
-    protected mixed $_dirty = false
+    protected boolean $_dirty = false
 
 
 
@@ -51,18 +51,7 @@ Properties
 
 ### $id
 
-    protected mixed $id
-
-
-
-
-
-* Visibility: **protected**
-
-
-### $page
-
-    protected mixed $page
+    protected integer $id
 
 
 
@@ -73,7 +62,7 @@ Properties
 
 ### $locationId
 
-    protected mixed $locationId
+    protected integer $locationId
 
 
 
@@ -84,541 +73,541 @@ Properties
 
 ### $name
 
-    protected mixed $name
+    public string $name
+
+The name of the zone.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $gatewayIsLost
 
-    protected mixed $gatewayIsLost
+    public boolean $gatewayIsLost
+
+Whether the connection to the gateway has been lost.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $dispTemperatureAvailable
 
-    protected mixed $dispTemperatureAvailable
+    public boolean $dispTemperatureAvailable
+
+Whether the indoor temperature is available.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $displayUnits
 
-    protected mixed $displayUnits
+    public string $displayUnits
+
+The units used for temperature.  Values are "F" or "C"
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $dispTemperature
 
-    protected mixed $dispTemperature
+    public integer $dispTemperature
+
+The indoor temperature.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $indoorHumiditySensorAvailable
 
-    protected mixed $indoorHumiditySensorAvailable
+    public boolean $indoorHumiditySensorAvailable
+
+Whether an indoor humidity sensor is present and available.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $indoorHumiditySensorNotFault
 
-    protected mixed $indoorHumiditySensorNotFault
+    public boolean $indoorHumiditySensorNotFault
+
+Whether an indoor humidity sensor is working properly.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $indoorHumidity
 
-    protected mixed $indoorHumidity
+    public integer $indoorHumidity
+
+Indoor relative humidity.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $indoorHumidStatus
 
-    protected mixed $indoorHumidStatus
+    public integer $indoorHumidStatus
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $equipmentOutputStatus
 
-    protected mixed $equipmentOutputStatus
+    public integer $equipmentOutputStatus
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $outdoorHumidStatus
 
-    protected mixed $outdoorHumidStatus
+    public integer $outdoorHumidStatus
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $outdoorHumidity
 
-    protected mixed $outdoorHumidity
+    public integer $outdoorHumidity
+
+Outdoor relative humidity
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $outdoorHumidityAvailable
 
-    protected mixed $outdoorHumidityAvailable
+    public boolean $outdoorHumidityAvailable
+
+Whether outdoor humidity information is available
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $outdoorSensorNotFault
 
-    protected mixed $outdoorSensorNotFault
+    public integer $outdoorSensorNotFault
+
+True if the outdoor humidity sensor is not in a fault state
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $outdoorTempStatus
 
-    protected mixed $outdoorTempStatus
+    public integer $outdoorTempStatus
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $outdoorTemperature
 
-    protected mixed $outdoorTemperature
+    public integer $outdoorTemperature
+
+Outdoor temperature
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $outdoorTemperatureAvailable
 
-    protected mixed $outdoorTemperatureAvailable
+    public integer $outdoorTemperatureAvailable
+
+Whether the outdoor temperature is available
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $outdoorTemperatureSensorNotFault
 
-    protected mixed $outdoorTemperatureSensorNotFault
+    public integer $outdoorTemperatureSensorNotFault
+
+True of the outdoor temperature sensor is not in a fault state
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $coolSetpoint
 
-    protected mixed $coolSetpoint
+    public integer $coolSetpoint
+
+Cooling Setpoint
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $coolLowerSetptLimit
 
-    protected mixed $coolLowerSetptLimit
+    public integer $coolLowerSetptLimit
+
+Cool Lower Setpoint Limit.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $coolUpperSetptLimit
 
-    protected mixed $coolUpperSetptLimit
+    public integer $coolUpperSetptLimit
+
+Cool Upper Setpoint Limit.  It is not clear if this can be changed by the owner.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $scheduleCoolSp
 
-    protected mixed $scheduleCoolSp
+    public integer $scheduleCoolSp
+
+Cool setpoint, according to the current period in the schedule.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $statusCool
 
-    protected mixed $statusCool
+    public integer $statusCool
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $heatSetpoint
 
-    protected mixed $heatSetpoint
+    public integer $heatSetpoint
+
+Heat Setpoint
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $heatLowerSetptLimit
 
-    protected mixed $heatLowerSetptLimit
+    public integer $heatLowerSetptLimit
+
+Heat Lower Setpoint Limit. It is not clear if this can be changed by the owner.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $heatUpperSetptLimit
 
-    protected mixed $heatUpperSetptLimit
+    public integer $heatUpperSetptLimit
+
+Heat Upper Setpoint Limit.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $scheduleHeatSp
 
-    protected mixed $scheduleHeatSp
+    public integer $scheduleHeatSp
+
+Heat setpoint, according to the current period in the schedule.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $statusHeat
 
-    protected mixed $statusHeat
+    public integer $statusHeat
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $currentSetpointStatus
 
-    protected mixed $currentSetpointStatus
+    public integer $currentSetpointStatus
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $deadband
 
-    protected mixed $deadband
+    public integer $deadband
+
+The minimum difference between the heat and cool setpoints.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $dualSetpointStatus
 
-    protected mixed $dualSetpointStatus
+    public boolean $dualSetpointStatus
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $setpointChangeAllowed
 
-    protected mixed $setpointChangeAllowed
+    public boolean $setpointChangeAllowed
+
+Whether the setpoint can be changed.  It is unclear if this is ever false.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $coolNextPeriod
 
-    protected mixed $coolNextPeriod
+    public integer|null $coolNextPeriod
+
+When the hold if there is one, should end for cooling.  Counted as 15-minute blocks from midnight.  e.g. 8:15am = 8 * 4 + 1 = 33
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $heatNextPeriod
 
-    protected mixed $heatNextPeriod
+    public integer|null $heatNextPeriod
+
+When the hold if there is one, should end for heating.  Counted as 15-minute blocks from midnight.  e.g. 8:15am = 8 * 4 + 1 = 33
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $hold
 
-    protected mixed $hold = false
+    public boolean $hold
+
+Whether a temporary hold is in place on the zone.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $holdUntilCapable
 
-    protected mixed $holdUntilCapable = false
+    public boolean $holdUntilCapable
+
+Whether the thermostat is capable of being set to hold until a particular time.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $isInVacationHoldMode
 
-    protected mixed $isInVacationHoldMode
+    public boolean $isInVacationHoldMode
+
+Whether the thermostat is in a vacation hold.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $temporaryHoldUntilTime
 
-    protected mixed $temporaryHoldUntilTime
+    public integer $temporaryHoldUntilTime
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $vacationHold
 
-    protected mixed $vacationHold
+    public integer $vacationHold
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $vacationHoldCancelable
 
-    protected mixed $vacationHoldCancelable
+    public boolean $vacationHoldCancelable
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $vacationHoldUntilTime
 
-    protected mixed $vacationHoldUntilTime
+    public integer $vacationHoldUntilTime
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $commercial
 
-    protected mixed $commercial
+    public boolean $commercial
+
+Whether the application is commercial.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $scheduleCapable
 
-    protected mixed $scheduleCapable
+    public boolean $scheduleCapable
+
+Whether the thermostat is capable of running a schedule.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $switchAutoAllowed
 
-    protected mixed $switchAutoAllowed
+    public boolean $switchAutoAllowed
+
+Whether the system can be turned to Auto mode.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $switchCoolAllowed
 
-    protected mixed $switchCoolAllowed
+    public boolean $switchCoolAllowed
+
+Whether the system can be turned to Cool mode.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $switchHeatAllowed
 
-    protected mixed $switchHeatAllowed
+    public boolean $switchHeatAllowed
+
+Whether the system can be turned to Heat mode.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $switchEmergencyHeatAllowed
 
-    protected mixed $switchEmergencyHeatAllowed
+    public boolean $switchEmergencyHeatAllowed
+
+Whether the system can be turned to Emergency Heat mode. (For Heat Pumps, mostly.)
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $switchOffAllowed
 
-    protected mixed $switchOffAllowed
+    public boolean $switchOffAllowed
+
+Whether the system can be turned to Off mode.  It is not clear if this is ever false.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $systemSwitchPosition
 
-    protected mixed $systemSwitchPosition
+    public integer $systemSwitchPosition
+
+Current position of the system switch.  Values not entirely known.
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $alerts
@@ -645,13 +634,13 @@ Properties
 
 ### $fanStatus
 
-    protected mixed $fanStatus
+    public integer $fanStatus
+
+UNKNOWN
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $loadedValues
@@ -671,9 +660,9 @@ Methods
 
 ### getLocationId
 
-    mixed Tenth\MyTotalComfort\Zone::getLocationId()
+    integer Tenth\MyTotalComfort\Zone::getLocationId()
 
-
+Gets the Location ID that contains the Zone.
 
 
 
@@ -681,6 +670,8 @@ Methods
 
 
 
+#### Returns
+* **integer** - Location ID
 
 ### __construct
 
@@ -694,17 +685,15 @@ Methods
 
 
 #### Arguments
-* $tccObject **[Tenth\MyTotalComfort](Tenth-MyTotalComfort)**
-* $id **mixed**
-* $data **mixed**
-
-
+* $tccObject **[Tenth\MyTotalComfort](Tenth-MyTotalComfort)*** $id **mixed*** $data **mixed**
+#### Returns
+* **mixed**
 
 ### setMultiple
 
-    mixed Tenth\MyTotalComfort\Zone::setMultiple(array $dataArray)
+    mixed Tenth\MyTotalComfort\Zone::setMultiple(array<mixed,mixed> $dataArray)
 
-
+Intended for pulling in data from other classes in this package.
 
 
 
@@ -712,15 +701,15 @@ Methods
 
 
 #### Arguments
-* $dataArray **array**
-
-
+* $dataArray **array&lt;mixed,mixed&gt;**
+#### Returns
+* **mixed**
 
 ### validateDetailValues
 
     mixed Tenth\MyTotalComfort\Zone::validateDetailValues()
 
-
+Cleans up data to keep API results consistent and logical.
 
 
 
@@ -728,12 +717,14 @@ Methods
 
 
 
+#### Returns
+* **mixed**
 
 ### __get
 
     mixed Tenth\MyTotalComfort\Zone::__get(string $what)
 
-Getter.
+Getter.  For the many, many readable parameters.  The purpose of this function is to avoid API calls until actually needed.
 
 
 
@@ -741,15 +732,16 @@ Getter.
 
 
 #### Arguments
-* $what **string** - &lt;p&gt;The parameter to get&lt;/p&gt;
+* $what **string** - The parameter to get
 
-
+#### Returns
+* **mixed** - The requested parameter
 
 ### submitChanges
 
-    mixed Tenth\MyTotalComfort\Zone::submitChanges()
+    boolean Tenth\MyTotalComfort\Zone::submitChanges()
 
-
+Submits any changes that may be necessary.
 
 
 
@@ -757,6 +749,8 @@ Getter.
 
 
 
+#### Returns
+* **boolean** - True on success, false on failure.  Will return true if there are no changes to submit.
 
 ### __destruct
 
@@ -770,12 +764,14 @@ Getter.
 
 
 
+#### Returns
+* **mixed**
 
 ### __set
 
-    mixed Tenth\MyTotalComfort\Zone::__set($what, $value)
+    mixed Tenth\MyTotalComfort\Zone::__set(string $what, mixed $value)
 
-
+Setter for the writable properties.
 
 
 
@@ -783,20 +779,8 @@ Getter.
 
 
 #### Arguments
-* $what **mixed**
-* $value **mixed**
+* $what **string** - The parameter to set
+* $value **mixed** - The value to set the parameter to
 
-
-
-### loadDetails
-
-    mixed Tenth\MyTotalComfort\Zone::loadDetails()
-
-
-
-
-
-* Visibility: **public**
-
-
-
+#### Returns
+* **mixed**

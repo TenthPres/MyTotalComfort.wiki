@@ -22,7 +22,7 @@ Properties
 
 ### $context
 
-    protected mixed $context
+    protected \Tenth\MyTotalComfort $context
 
 
 
@@ -33,7 +33,7 @@ Properties
 
 ### $id
 
-    protected mixed $id
+    protected integer $id
 
 
 
@@ -44,7 +44,7 @@ Properties
 
 ### $name
 
-    protected mixed $name
+    protected string $name
 
 
 
@@ -59,7 +59,7 @@ Methods
 
 ### __construct
 
-    mixed Tenth\MyTotalComfort\Location::__construct(\Tenth\MyTotalComfort $tccObject, integer $id, array $data)
+    mixed Tenth\MyTotalComfort\Location::__construct(\Tenth\MyTotalComfort $tccObject, integer $id, array<mixed,mixed> $data)
 
 Location constructor.
 
@@ -69,11 +69,12 @@ Location constructor.
 
 
 #### Arguments
-* $tccObject **[Tenth\MyTotalComfort](Tenth-MyTotalComfort)** - &lt;p&gt;Provide the user context through which this information is gleaned.&lt;/p&gt;
-* $id **integer** - &lt;p&gt;The location ID number&lt;/p&gt;
-* $data **array** - &lt;p&gt;Data to be inserted into the Location at construction.&lt;/p&gt;
+* $tccObject **[Tenth\MyTotalComfort](Tenth-MyTotalComfort)** - Provide the user context through which this information is gleaned.
+* $id **integer** - The location ID number
+* $data **array&lt;mixed,mixed&gt;** - Data to be inserted into the Location at construction.
 
-
+#### Returns
+* **mixed**
 
 ### __toString
 
@@ -87,6 +88,8 @@ Gets the name of the location.
 
 
 
+#### Returns
+* **string** - The name of the location.
 
 ### getId
 
@@ -100,6 +103,8 @@ Gets the ID number of the location.
 
 
 
+#### Returns
+* **integer** - The ID of the Location
 
 ### getZones
 
@@ -113,3 +118,5 @@ Get the Zones in this Location.
 
 
 
+#### Returns
+* **array&lt;mixed,\Tenth\MyTotalComfort\Zone&gt;** - THe Zones contained in the Location.
