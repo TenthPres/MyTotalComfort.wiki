@@ -707,7 +707,7 @@ Intended for pulling in data from other classes in this package.
 
 ### validateDetailValues
 
-    mixed Tenth\MyTotalComfort\Zone::validateDetailValues()
+    void Tenth\MyTotalComfort\Zone::validateDetailValues()
 
 Cleans up data to keep API results consistent and logical.
 
@@ -717,8 +717,7 @@ Cleans up data to keep API results consistent and logical.
 
 
 
-#### Returns
-* **mixed**
+
 
 ### __get
 
@@ -769,7 +768,7 @@ Submits any changes that may be necessary.
 
 ### __set
 
-    mixed Tenth\MyTotalComfort\Zone::__set(string $what, mixed $value)
+    void Tenth\MyTotalComfort\Zone::__set(string $what, mixed $value)
 
 Setter for the writable properties.
 
@@ -782,5 +781,4 @@ Setter for the writable properties.
 * $what **string** - The parameter to set
 * $value **mixed** - The value to set the parameter to
 
-#### Returns
-* **mixed**
+

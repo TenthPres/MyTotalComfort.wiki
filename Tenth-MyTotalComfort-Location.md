@@ -59,7 +59,7 @@ Methods
 
 ### __construct
 
-    mixed Tenth\MyTotalComfort\Location::__construct(\Tenth\MyTotalComfort $tccObject, integer $id, array<mixed,mixed> $data)
+    void Tenth\MyTotalComfort\Location::__construct(\Tenth\MyTotalComfort $tccObject, integer $id, array<mixed,mixed> $data)
 
 Location constructor.
 
@@ -73,8 +73,7 @@ Location constructor.
 * $id **integer** - The location ID number
 * $data **array&lt;mixed,mixed&gt;** - Data to be inserted into the Location at construction.
 
-#### Returns
-* **mixed**
+
 
 ### __toString
 
