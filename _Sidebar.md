@@ -6,4 +6,5 @@ API Index
         * [Location](Tenth-MyTotalComfort-Location)
         * [Exception](Tenth-MyTotalComfort-Exception)
         * [Zone](Tenth-MyTotalComfort-Zone)
+        * [Alert](Tenth-MyTotalComfort-Alert)
 

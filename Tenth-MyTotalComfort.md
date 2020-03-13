@@ -120,7 +120,7 @@ for allowing TCC logins to persist between script runs.  If not provided, one wi
 
 ### request
 
-    \Psr\Http\Message\ResponseInterface Tenth\MyTotalComfort::request(string $method, string $uri, array<mixed,mixed> $options)
+    \Psr\Http\Message\ResponseInterface Tenth\MyTotalComfort::request(string $method, string $uri, array<mixed,mixed> $options, integer $recurr)
 
 Wrapper for the Guzzle request method.  Detects when the client is not logged in, and executes the login.
 
@@ -133,6 +133,7 @@ Wrapper for the Guzzle request method.  Detects when the client is not logged in
 * $method **string** - &#039;POST&#039;, &#039;GET&#039;, etc.
 * $uri **string** - The URI to which the request is to be sent.
 * $options **array&lt;mixed,mixed&gt;** - Guzzle Client options.
+* $recurr **integer** - The number of recursions executed.  Times out after 2.
 
 #### Returns
 * **\Psr\Http\Message\ResponseInterface** - 
@@ -203,7 +204,7 @@ Gets all of the zones in a single location.
 
 
 #### Arguments
-* $location **integer|[integer](Tenth-MyTotalComfort-Location)** - A Location object or the id of a location.
+* $location **integer|[integer](Tenth-MyTotalComfort-Location)** - A Location object or the id of a location.  Uses first location if null.
 * $reload **boolean** - When true, the list is loaded fresh from the server.
 
 #### Returns
@@ -211,18 +212,20 @@ Gets all of the zones in a single location.
 
 ### login
 
-    boolean Tenth\MyTotalComfort::login()
+    false|\Psr\Http\Message\ResponseInterface Tenth\MyTotalComfort::login(integer $recurr)
 
-The login function.  Wraps the web client's request to https://www.mytotalconnectcomfort.com/portal/?timeout=True
+The login function.  Wraps the client's request to https://www.mytotalconnectcomfort.com/portal/?timeout=True
 
 
 
 * Visibility: **protected**
 
 
+#### Arguments
+* $recurr **integer** - Increments from 0 during recursion.
 
 #### Returns
-* **boolean** - Whether login was accepted.  Read the error with the $loginError property.
+* **false|\Psr\Http\Message\ResponseInterface** - Whether login was accepted.  Read the error with the $loginError property.
 
 ### loadZonesInLocation
 

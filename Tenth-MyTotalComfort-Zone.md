@@ -27,9 +27,9 @@ Properties
 ----------
 
 
-### $_dirty
+### $isDirty
 
-    protected boolean $_dirty = false
+    protected boolean $isDirty = false
 
 
 
@@ -51,13 +51,13 @@ Properties
 
 ### $id
 
-    protected integer $id
+    public integer $id
+
+The id number of the zone
 
 
 
-
-
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $locationId
@@ -295,7 +295,7 @@ Cool Lower Setpoint Limit.
 
     public integer $coolUpperSetptLimit
 
-Cool Upper Setpoint Limit.  It is not clear if this can be changed by the owner.
+Cool Upper Setpoint Limit.  It is not clear if this can be changed.
 
 
 
@@ -339,7 +339,7 @@ Heat Setpoint
 
     public integer $heatLowerSetptLimit
 
-Heat Lower Setpoint Limit. It is not clear if this can be changed by the owner.
+Heat Lower Setpoint Limit. It is not clear if this can be changed.
 
 
 
@@ -427,7 +427,8 @@ Whether the setpoint can be changed.  It is unclear if this is ever false.
 
     public integer|null $coolNextPeriod
 
-When the hold if there is one, should end for cooling.  Counted as 15-minute blocks from midnight.  e.g. 8:15am = 8 * 4 + 1 = 33
+When the hold if there is one, should end for cooling.  Counted as 15-minute
+                 blocks from midnight.  e.g. 8:15am = 8 * 4 + 1 = 33
 
 
 
@@ -438,7 +439,8 @@ When the hold if there is one, should end for cooling.  Counted as 15-minute blo
 
     public integer|null $heatNextPeriod
 
-When the hold if there is one, should end for heating.  Counted as 15-minute blocks from midnight.  e.g. 8:15am = 8 * 4 + 1 = 33
+When the hold if there is one, should end for heating.  Counted as 15-minute
+                 blocks from midnight.  e.g. 8:15am = 8 * 4 + 1 = 33
 
 
 
@@ -581,7 +583,7 @@ Whether the system can be turned to Heat mode.
 
     public boolean $switchEmergencyHeatAllowed
 
-Whether the system can be turned to Emergency Heat mode. (For Heat Pumps, mostly.)
+Whether the system can be turned to Emergency Heat mode. (Heat Pumps)
 
 
 
@@ -592,7 +594,7 @@ Whether the system can be turned to Emergency Heat mode. (For Heat Pumps, mostly
 
     public boolean $switchOffAllowed
 
-Whether the system can be turned to Off mode.  It is not clear if this is ever false.
+Whether the system can be turned to Off mode.  Possibly always true.
 
 
 
@@ -612,7 +614,7 @@ Current position of the system switch.  Values not entirely known.
 
 ### $alerts
 
-    protected mixed $alerts = array()
+    protected array<mixed,\Tenth\MyTotalComfort\Alert> $alerts = array()
 
 
 
@@ -623,7 +625,7 @@ Current position of the system switch.  Values not entirely known.
 
 ### $runStatus
 
-    protected mixed $runStatus
+    protected integer $runStatus
 
 
 
@@ -645,7 +647,7 @@ UNKNOWN
 
 ### $loadedValues
 
-    protected array $loadedValues = array()
+    protected array<mixed,string> $loadedValues = array()
 
 
 
@@ -675,9 +677,9 @@ Gets the Location ID that contains the Zone.
 
 ### __construct
 
-    mixed Tenth\MyTotalComfort\Zone::__construct(\Tenth\MyTotalComfort $tccObject, $id, $data)
+    void Tenth\MyTotalComfort\Zone::__construct(\Tenth\MyTotalComfort $tccObject, integer $id, array $data)
 
-
+Zone constructor.
 
 
 
@@ -685,9 +687,11 @@ Gets the Location ID that contains the Zone.
 
 
 #### Arguments
-* $tccObject **[Tenth\MyTotalComfort](Tenth-MyTotalComfort)*** $id **mixed*** $data **mixed**
-#### Returns
-* **mixed**
+* $tccObject **[Tenth\MyTotalComfort](Tenth-MyTotalComfort)** - Provide the user context through which this information is gleaned.
+* $id **integer** - The location ID number
+* $data **array** - Data to be inserted into the Location at construction.
+
+
 
 ### setMultiple
 
@@ -723,7 +727,7 @@ Cleans up data to keep API results consistent and logical.
 
     mixed Tenth\MyTotalComfort\Zone::__get(string $what)
 
-Getter.  For the many, many readable parameters.  The purpose of this function is to avoid API calls until actually needed.
+Getter.  For the many, many readable parameters. The purpose of this function is to avoid API calls until needed.
 
 
 
@@ -753,9 +757,9 @@ Submits any changes that may be necessary.
 
 ### __destruct
 
-    mixed Tenth\MyTotalComfort\Zone::__destruct()
+    void Tenth\MyTotalComfort\Zone::__destruct()
 
-
+Submits any pending changes before the object is destroyed.
 
 
 
@@ -763,8 +767,7 @@ Submits any changes that may be necessary.
 
 
 
-#### Returns
-* **mixed**
+
 
 ### __set
 
