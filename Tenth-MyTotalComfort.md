@@ -95,6 +95,18 @@ Properties
 * Visibility: **private**
 
 
+### $tzUTC
+
+    public mixed $tzUTC = null
+
+
+
+
+
+* Visibility: **public**
+* This property is **static**.
+
+
 Methods
 -------
 

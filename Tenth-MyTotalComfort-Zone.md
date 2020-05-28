@@ -40,13 +40,13 @@ Properties
 
 ### $context
 
-    protected \Tenth\MyTotalComfort $context
+    public \Tenth\MyTotalComfort $context
 
 
 
 
 
-* Visibility: **protected**
+* Visibility: **public**
 
 
 ### $id
