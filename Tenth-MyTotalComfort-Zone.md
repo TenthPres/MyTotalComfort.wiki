@@ -614,13 +614,24 @@ Current position of the system switch.  Values not entirely known.
 
 ### $alerts
 
-    protected array<mixed,\Tenth\MyTotalComfort\Alert> $alerts = array()
+    public array<mixed,\Tenth\MyTotalComfort\Alert> $alerts
+
+An array of alert objects that may be present in the Zone.
 
 
 
+* Visibility: **public**
 
 
-* Visibility: **protected**
+### $hasAlerts
+
+    public boolean $hasAlerts
+
+Whether there are active alerts
+
+
+
+* Visibility: **public**
 
 
 ### $runStatus

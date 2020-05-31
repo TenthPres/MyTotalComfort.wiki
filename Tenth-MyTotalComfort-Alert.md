@@ -1,7 +1,7 @@
 Tenth\MyTotalComfort\Alert
 ===============
 
-
+Class Alert
 
 
 
@@ -127,6 +127,21 @@ Alert constructor.
 #### Returns
 * **mixed**
 
+### __toString
+
+    mixed Tenth\MyTotalComfort\Alert::__toString()
+
+
+
+
+
+* Visibility: **public**
+
+
+
+#### Returns
+* **mixed**
+
 ### acknowledge
 
     mixed Tenth\MyTotalComfort\Alert::acknowledge()
@@ -146,7 +161,7 @@ Acknowledges and dismisses an alert, if the alert is able to be acknowledged and
 
     mixed Tenth\MyTotalComfort\Alert::acknowledgeSync()
 
-
+Acknowledges and dismisses an alert synchronously, if the alert is able to be acknowledged and dismissed.
 
 
 
@@ -165,7 +180,7 @@ Acknowledges and dismisses an alert, if the alert is able to be acknowledged and
 
 
 
-* Visibility: **private**
+* Visibility: **protected**
 
 
 #### Arguments
